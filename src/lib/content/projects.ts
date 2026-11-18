@@ -21,6 +21,8 @@ export interface Project {
 	summary: string;
 	thumbnail: string;
 	detailImage?: string;
+	/** Pixel size of detailImage, so the page reserves its space before it loads. */
+	detailImageSize?: { width: number; height: number };
 	/** Short technology / topic labels shown as chips. */
 	tags?: string[];
 	/** Show on the home page "Featured" grid. */
@@ -75,7 +77,8 @@ export const projects: Project[] = [
 		featured: true,
 		summary: 'Real-time API-driven live trivia experience built with Python and TikTok Live API.',
 		thumbnail: '/assets/img/thumb-TikTokGame.webp',
-		detailImage: '/assets/img/triviaquizloading.webp',
+		detailImage: '/assets/img/thumb-TikTokGame.webp',
+		detailImageSize: { width: 1200, height: 750 },
 		tags: ['Python', 'TikTok Live API', 'Real-time', 'Sockets'],
 		descriptionHtml: `
 			<p>Engineered an interactive live-streaming game for TikTok Live that processes user commentary in real time without relying on traditional video streams. Built using Python, the system captures screen interactions and streams dynamic visual updates to viewers.</p>
@@ -106,6 +109,7 @@ export const projects: Project[] = [
 			'Security research investigating 13.56 MHz RFID emulation on Android NFC architectures.',
 		thumbnail: '/assets/img/thumb-RFIDsecurity.webp',
 		detailImage: '/assets/img/rfid125khz.webp',
+		detailImageSize: { width: 1500, height: 1500 },
 		tags: ['Android NFC', 'Host Card Emulation', 'ISO/IEC 14443', 'MIFARE'],
 		descriptionHtml: `
 			<p>An applied cybersecurity research project exploring smartphone-based access control emulation (13.56 MHz High Frequency) to replace legacy physical RFID badges with Android devices.</p>
@@ -128,6 +132,7 @@ export const projects: Project[] = [
 			'Bachelor Thesis: Gamified, interactive Android learning system engineered in Java for early childhood education.',
 		thumbnail: '/assets/img/thumb-learn_and_play_for_kids.webp',
 		detailImage: '/assets/img/learn_and_play_for_kids.webp',
+		detailImageSize: { width: 1000, height: 1000 },
 		tags: ['Java', 'Android Studio', 'RecyclerView', 'Lottie'],
 		descriptionHtml: `
 			<p class="lead">Developed as my Bachelor’s Thesis at the West University of Timișoara, <em>Learn and Play for Kids</em> is an Android educational suite engineered to replace static physical worksheets with an interactive, screen-assisted learning platform during remote learning scenarios.</p>
@@ -150,6 +155,7 @@ export const projects: Project[] = [
 			'Master Thesis: Comparative analysis of GANs, Diffusion Models, VAEs, and Transformers for digital forensics.',
 		thumbnail: '/assets/img/thumb-image_reconstruction.webp',
 		detailImage: '/assets/img/image_reconstruction.webp',
+		detailImageSize: { width: 1000, height: 1000 },
 		tags: ['PyTorch', 'CUDA', 'GANs', 'Diffusion models', 'Digital forensics'],
 		descriptionHtml: `
 			<p class="lead">Engineered as my Master’s Dissertation in Cybersecurity at the West University of Timișoara, this research evaluates state-of-the-art Deep Learning generative architectures for digital forensics, tamper restoration, deepfake detection, and synthetic forensic dataset generation.</p>
@@ -175,6 +181,7 @@ export const projects: Project[] = [
 			'Professional workshop certification on Bitcoin consensus protocols and open blockchains.',
 		thumbnail: '/assets/img/thumb-bitcoin.webp',
 		detailImage: '/assets/img/Introduction_to_Bitcoin.webp',
+		detailImageSize: { width: 1393, height: 1076 },
 		tags: ['Bitcoin', 'Blockchain', 'Cryptography'],
 		descriptionHtml: `
 			<p>Professional technical workshop led by Andreas M. Antonopoulos covering core cryptographic primitives, decentralized consensus models, transaction script validation, and network security dynamics in open blockchain protocols.</p>
@@ -188,6 +195,7 @@ export const projects: Project[] = [
 			'Cisco Networking Academy certification covering network defense and security foundations.',
 		thumbnail: '/assets/img/thumb-cybersecurity.webp',
 		detailImage: '/assets/img/Introduction_to_cybersecurity.webp',
+		detailImageSize: { width: 1393, height: 1076 },
 		tags: ['Cisco Networking Academy', 'Network security'],
 		descriptionHtml: `
 			<p>Certified by Cisco Networking Academy, covering core network security architecture, firewall defenses, encryption techniques, vulnerability mitigation, and security operational risk management.</p>

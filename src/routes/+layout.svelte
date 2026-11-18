@@ -5,9 +5,17 @@
 	import '$lib/styles/tokens.css';
 	import '$lib/styles/base.css';
 
+	import { onMount } from 'svelte';
 	import { site } from '$lib/site';
 
 	let { children } = $props();
+
+	// Backup for the inline script in app.html: if that script is ever blocked (for example by a
+	// Content-Security-Policy), the header would fall back to its no-JavaScript layout. This makes
+	// sure the `js` class is set once the app is running.
+	onMount(() => {
+		document.documentElement.classList.add('js');
+	});
 </script>
 
 <svelte:head>

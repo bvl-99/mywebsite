@@ -17,11 +17,11 @@
 		{
 			question: 'Are you available for freelance projects or technical consulting?',
 			answer:
-				'Yes. Depending on current project commitments. Drop a note through the contact form to discuss scope.'
+				'Yes, depending on current project commitments. Drop a note through the contact form to discuss scope.'
 		},
 		{
 			question: 'What is the best way to get in touch?',
-			answer: `Use the <a href="/#contact">contact form</a> on the main page or send an email directly to <a href="mailto:${site.email}">${site.email}</a>. Response time is typically within 24 hours.`
+			answer: `Use the <a href="/#contact">contact form</a> on the main page or send an email directly to <a href="mailto:${site.email}">${site.email}</a>. I usually reply within a day or two.`
 		}
 	];
 </script>

@@ -70,6 +70,13 @@
 					rel="noopener">GitHub’s privacy statement</a
 				>.
 			</li>
+			{#if site.analytics.websiteId}
+				<li>
+					<strong>Umami</strong> (Umami Software, Inc., United States) provides the anonymous visit
+					statistics described above. See
+					<a href="https://umami.is/privacy" rel="noopener">their privacy policy</a>.
+				</li>
+			{/if}
 			<li>My email provider stores the messages I receive and send.</li>
 		</ul>
 		<p>

@@ -35,6 +35,8 @@
 			class="hero"
 			src={project.detailImage}
 			alt="Preview of {project.title}"
+			width={project.detailImageSize?.width}
+			height={project.detailImageSize?.height}
 			decoding="async"
 			fetchpriority="high"
 		/>

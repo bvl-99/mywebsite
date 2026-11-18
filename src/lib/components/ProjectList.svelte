@@ -18,7 +18,7 @@
 
 	<ul class="grid" aria-label={info.title}>
 		{#each items as project, i (project.slug)}
-			<li><ProjectCard {project} eager={i < 3} /></li>
+			<li><ProjectCard {project} eager={i < 3} headingLevel={2} /></li>
 		{/each}
 	</ul>
 

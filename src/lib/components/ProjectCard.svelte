@@ -5,9 +5,11 @@
 		project: Project;
 		/** Set on images that are visible on first load; others are lazy-loaded. */
 		eager?: boolean;
+		/** Heading level of the card title: 3 under a section h2 (home), 2 directly under the page h1 (list pages). */
+		headingLevel?: 2 | 3;
 	}
 
-	let { project, eager = false }: Props = $props();
+	let { project, eager = false, headingLevel = 3 }: Props = $props();
 </script>
 
 <article class="card">
@@ -22,13 +24,13 @@
 		/>
 	</div>
 	<div class="card__body">
-		<h3 class="card__title">
+		<svelte:element this={`h${headingLevel}`} class="card__title">
 			<a
 				href={projectPath(project)}
 				data-umami-event="project-open"
 				data-umami-event-project={project.slug}>{project.title}</a
 			>
-		</h3>
+		</svelte:element>
 		<p class="card__summary">{project.summary}</p>
 		{#if project.tags?.length}
 			<ul class="tags">

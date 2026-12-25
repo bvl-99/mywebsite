@@ -1,6 +1,7 @@
 <script lang="ts">
 	import SectionHeading from '$lib/components/SectionHeading.svelte';
 	import KaraokeText from '$lib/components/KaraokeText.svelte';
+	import { sizes, srcset } from '$lib/images';
 	import { site } from '$lib/site';
 
 	const aboutText =
@@ -14,6 +15,8 @@
 		<div class="grid">
 			<img
 				src="/assets/img/about.webp"
+				srcset={srcset('/assets/img/about.webp')}
+				sizes={sizes.about}
 				width="640"
 				height="640"
 				alt="Valentin standing in an autumn forest, photographed from behind in a yellow hoodie"

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { winter } from '$lib/winter';
 
 	/**
 	 * Decorative, interactive "circuit board" background for the hero.
@@ -9,6 +10,7 @@
 	 * - On load the wiring "powers on" outwards from the portrait, once.
 	 * - Faint traces light up around the pointer; small signals travel along the longer traces
 	 *   and make the pad they reach blink.
+	 * - Around Christmas the pads become small coloured lights (dates in $lib/winter.ts).
 	 * - No dependencies. Pauses when off-screen, and is drawn once without motion when the
 	 *   visitor prefers reduced motion. It is purely decorative (aria-hidden).
 	 */
@@ -18,7 +20,7 @@
 	type Point = { x: number; y: number };
 	type Trace = { pts: Point[]; cum: number[]; total: number; startPad: boolean; endPad: boolean };
 	type Pulse = { trace: number; dist: number; speed: number };
-	type Flash = { x: number; y: number; age: number };
+	type Flash = { x: number; y: number; age: number; color: string };
 
 	onMount(() => {
 		const element = canvas;
@@ -29,6 +31,10 @@
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		const TRACE = '11, 206, 175'; // accent-bright, as r, g, b
+		// Christmas lights, as r, g, b: warm gold, red, green, ice blue. Empty for the rest of the year.
+		const LIGHTS = winter().christmas
+			? ['255, 196, 84', '255, 92, 92', '92, 224, 130', '150, 210, 255']
+			: [];
 		const SPOT = 190; // radius of the light around the pointer, in CSS px
 		const DIM = 0.14; // trace opacity at rest
 		const BRIGHT = 0.7; // trace opacity under the pointer
@@ -59,6 +65,7 @@
 		let pulses: Pulse[] = [];
 		let flashes: Flash[] = [];
 		let photo: Point = { x: 0, y: 0 };
+		let copy = { left: 0, top: 0, right: 0, bottom: 0 };
 		const dim = document.createElement('canvas');
 		const bright = document.createElement('canvas');
 		const scratch = document.createElement('canvas');
@@ -321,6 +328,33 @@
 			return result;
 		}
 
+		// Colour of the light on a trace's end pad, or the normal accent outside the Christmas period.
+		// Pads behind the text keep the accent too, so the lights never compete with it.
+		function lightOf(trace: number) {
+			const pts = traces[trace].pts;
+			const e = pts[pts.length - 1];
+			const behindCopy =
+				e.x > copy.left - 8 && e.x < copy.right + 8 && e.y > copy.top - 8 && e.y < copy.bottom + 8;
+			return LIGHTS.length && !behindCopy ? LIGHTS[trace % LIGHTS.length] : TRACE;
+		}
+
+		function drawLights(c: CanvasRenderingContext2D) {
+			traces.forEach((trace, i) => {
+				if (!trace.endPad || lightOf(i) === TRACE) return;
+				const e = trace.pts[trace.pts.length - 1];
+				const glow = c.createRadialGradient(e.x, e.y, 0, e.x, e.y, 13);
+				glow.addColorStop(0, `rgba(${lightOf(i)}, 0.5)`);
+				glow.addColorStop(0.35, `rgba(${lightOf(i)}, 0.16)`);
+				glow.addColorStop(1, `rgba(${lightOf(i)}, 0)`);
+				c.fillStyle = glow;
+				c.fillRect(e.x - 13, e.y - 13, 26, 26);
+				c.fillStyle = `rgb(${lightOf(i)})`;
+				c.beginPath();
+				c.arc(e.x, e.y, 2.6, 0, Math.PI * 2);
+				c.fill();
+			});
+		}
+
 		// Soft oval "hole" behind the text so the wiring never competes with it.
 		function calmBehindCopy(c: CanvasRenderingContext2D, strength: number) {
 			const copy = host!.querySelector('.hero__copy');
@@ -377,6 +411,7 @@
 				}
 			}
 			c.shadowBlur = 0;
+			if (LIGHTS.length) drawLights(c);
 			calmBehindCopy(c, glow ? 0.35 : 0.55);
 		}
 
@@ -392,6 +427,16 @@
 			if (img) {
 				const r = img.getBoundingClientRect();
 				photo = { x: r.left - rect.left + r.width / 2, y: r.top - rect.top + r.height / 2 };
+			}
+
+			const text = host!.querySelector('.hero__copy')?.getBoundingClientRect();
+			if (text) {
+				copy = {
+					left: text.left - rect.left,
+					top: text.top - rect.top,
+					right: text.right - rect.left,
+					bottom: text.bottom - rect.top
+				};
 			}
 
 			traces = buildTraces();
@@ -521,7 +566,7 @@
 					if (pulse.dist > trace.total) {
 						if (trace.endPad) {
 							const e = trace.pts[trace.pts.length - 1];
-							flashes.push({ x: e.x, y: e.y, age: 0 });
+							flashes.push({ x: e.x, y: e.y, age: 0, color: lightOf(pulse.trace) });
 						}
 						pulse.trace = longTraces[Math.floor(Math.random() * longTraces.length)];
 						pulse.dist = -Math.random() * 400; // a short rest before the next signal
@@ -557,7 +602,7 @@
 				f.age += dt;
 				const k = f.age / 0.7;
 				if (k >= 1) continue;
-				ctx!.strokeStyle = `rgba(${TRACE}, ${0.6 * (1 - k)})`;
+				ctx!.strokeStyle = `rgba(${f.color}, ${0.6 * (1 - k)})`;
 				ctx!.lineWidth = 1.5;
 				ctx!.beginPath();
 				ctx!.arc(f.x, f.y, 3 + k * 9, 0, Math.PI * 2);

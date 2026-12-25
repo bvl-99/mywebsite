@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { projectPath, type Project } from '$lib/content/projects';
+	import { sizes, srcset } from '$lib/images';
 
 	interface Props {
 		project: Project;
@@ -16,6 +17,8 @@
 	<div class="card__media">
 		<img
 			src={project.thumbnail}
+			srcset={srcset(project.thumbnail)}
+			sizes={sizes.card}
 			alt=""
 			width="600"
 			height="375"

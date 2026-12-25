@@ -1,6 +1,7 @@
 <script lang="ts">
 	import TypedText from '$lib/components/TypedText.svelte';
 	import CircuitBackground from '$lib/components/CircuitBackground.svelte';
+	import { sizes, srcset } from '$lib/images';
 	import { site } from '$lib/site';
 </script>
 
@@ -10,6 +11,8 @@
 		<div class="hero__photo">
 			<img
 				src="/assets/img/profile.webp"
+				srcset={srcset('/assets/img/profile.webp')}
+				sizes={sizes.portrait}
 				width="511"
 				height="512"
 				alt="Portrait of {site.name}"

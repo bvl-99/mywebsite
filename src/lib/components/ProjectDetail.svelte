@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import { categories, projectPath, type Project } from '$lib/content/projects';
+	import { sizes, srcset } from '$lib/images';
 	import { site } from '$lib/site';
 
 	let { project }: { project: Project } = $props();
@@ -34,6 +35,8 @@
 		<img
 			class="hero"
 			src={project.detailImage}
+			srcset={srcset(project.detailImage)}
+			sizes={sizes.detail}
 			alt="Preview of {project.title}"
 			width={project.detailImageSize?.width}
 			height={project.detailImageSize?.height}

@@ -3,6 +3,7 @@
  *
  * To add a project:
  *   1. Drop its image(s) into static/assets/img/ (WebP, ideally under ~100 KB).
+ *      Optional: add smaller copies for phones and list them in src/lib/images.ts.
  *   2. Add an entry to `projects` below. Pick a unique `slug` (it becomes the URL) and a `category`.
  *   3. Run `npm run dev` and open /personal-projects (or the matching list page).
  * The list pages, detail pages, home page "Featured" grid and sitemap pick it up automatically.
@@ -11,6 +12,8 @@
  *   <p>, <h2> for sub-headings, <ul><li>, <p class="lead">, and
  *   <figure class="is-portrait|is-wide"><img src="/assets/img/x.webp" alt="…" width="…" height="…" loading="lazy" /></figure>
  */
+
+import { sizes, srcset } from '$lib/images';
 
 export type ProjectCategory = 'personal' | 'educational' | 'certification';
 
@@ -87,14 +90,14 @@ export const projects: Project[] = [
 			<p>The platform listens to live comment feeds using API sockets, parsing viewer responses against current quiz challenges and image puzzles. System mechanics track usernames, profile images, and precise response latency.</p>
 
 			<figure class="is-portrait">
-				<img src="/assets/img/triviaquizgamedemo.webp" alt="Game demo interface showing a quiz challenge on a phone-shaped screen" width="927" height="1848" loading="lazy" />
+				<img src="/assets/img/triviaquizgamedemo.webp" srcset="${srcset('/assets/img/triviaquizgamedemo.webp')}" sizes="${sizes.figurePortrait}" alt="Game demo interface showing a quiz challenge on a phone-shaped screen" width="927" height="1848" loading="lazy" />
 			</figure>
 
 			<h2>Real-Time Leaderboard Engine</h2>
 			<p>Responses are scored instantaneously. The fastest correct answers render live on screen alongside player profile pictures, maintaining an active top-five leaderboard that drives viewer competition and stream retention.</p>
 
 			<figure class="is-wide">
-				<img src="/assets/img/triviaquizgamelive.webp" alt="The game running live on TikTok with the leaderboard visible" width="1920" height="1080" loading="lazy" />
+				<img src="/assets/img/triviaquizgamelive.webp" srcset="${srcset('/assets/img/triviaquizgamelive.webp')}" sizes="${sizes.figureWide}" alt="The game running live on TikTok with the leaderboard visible" width="1920" height="1080" loading="lazy" />
 			</figure>
 
 			<p>This project highlights real-time data ingestion, event-driven socket handling, and social media API integration to create low-latency interactive media.</p>

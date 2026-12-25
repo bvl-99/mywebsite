@@ -5,16 +5,23 @@
 	import '$lib/styles/tokens.css';
 	import '$lib/styles/base.css';
 
-	import { onMount } from 'svelte';
+	import { onMount, type Component } from 'svelte';
 	import { site } from '$lib/site';
+	import { winter } from '$lib/winter';
 
 	let { children } = $props();
+
+	// Snow and the winter look; only downloaded in season (dates in $lib/winter.ts).
+	let Winter: Component | undefined = $state.raw();
 
 	// Backup for the inline script in app.html: if that script is ever blocked (for example by a
 	// Content-Security-Policy), the header would fall back to its no-JavaScript layout. This makes
 	// sure the `js` class is set once the app is running.
 	onMount(() => {
 		document.documentElement.classList.add('js');
+		if (winter().snow) {
+			import('$lib/components/Winter.svelte').then((module) => (Winter = module.default));
+		}
 	});
 </script>
 
@@ -40,6 +47,8 @@
 	</main>
 	<Footer />
 </div>
+
+{#if Winter}<Winter />{/if}
 
 <style>
 	.app {
